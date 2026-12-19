@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="20" y1="16" x2="236" y2="240" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0b1020"/>
+      <stop offset="55%" stop-color="#131a35"/>
+      <stop offset="100%" stop-color="#090d18"/>
+    </linearGradient>
+    <linearGradient id="ring" x1="40" y1="24" x2="216" y2="232" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#22d3ee"/>
+      <stop offset="50%" stop-color="#6366f1"/>
+      <stop offset="100%" stop-color="#ec4899"/>
+    </linearGradient>
+    <linearGradient id="screen" x1="76" y1="48" x2="180" y2="208" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0ea5e9" stop-opacity="0.32"/>
+      <stop offset="50%" stop-color="#4f46e5" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#a855f7" stop-opacity="0.35"/>
+    </linearGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="7" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <rect x="12" y="12" width="232" height="232" rx="54" fill="url(#bg)" stroke="url(#ring)" stroke-width="5"/>
+  <!-- Ambient orbs -->
+  <circle cx="88" cy="90" r="42" fill="#06b6d4" fill-opacity="0.18"/>
+  <circle cx="172" cy="168" r="46" fill="#a855f7" fill-opacity="0.18"/>
+  <!-- Phone chassis -->
+  <rect x="70" y="34" width="116" height="188" rx="26" fill="#090d1a" stroke="url(#ring)" stroke-width="5"/>
+  <rect x="78" y="42" width="100" height="172" rx="19" fill="url(#screen)"/>
+  <!-- Dynamic island -->
+  <rect x="108" y="49" width="40" height="10" rx="5" fill="#05070e"/>
+  <circle cx="139" cy="54" r="2.2" fill="#22d3ee"/>
+  <!-- Stylized Z glyph with glow -->
+  <path d="M98 94 H158 L100 156 H158" stroke="#22d3ee" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)"/>
+  <path d="M98 94 H158 L100 156 H158" stroke="#e0f2fe" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Soundwave dots -->
+  <rect x="96" y="175" width="7" height="14" rx="3.5" fill="#22d3ee"/>
+  <rect x="110" y="169" width="7" height="26" rx="3.5" fill="#818cf8"/>
+  <rect x="124" y="172" width="7" height="20" rx="3.5" fill="#c084fc"/>
+  <rect x="138" y="167" width="7" height="30" rx="3.5" fill="#ec4899"/>
+  <rect x="152" y="176" width="7" height="12" rx="3.5" fill="#22d3ee"/>
+  <!-- Home pill -->
+  <rect x="108" y="205" width="40" height="4" rx="2" fill="#f8fafc" fill-opacity="0.72"/>
+</svg>

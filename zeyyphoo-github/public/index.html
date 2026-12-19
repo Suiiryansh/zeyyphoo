@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' http://127.0.0.1:* data: blob:; media-src 'self' http://127.0.0.1:* https: http: data: blob:; img-src 'self' http://127.0.0.1:* https: http: data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self';">
+  <title>Zeyyphoo — Android VM & Virtual Phone Studio</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles/main.css">
+  <link rel="stylesheet" href="styles/phone.css">
+  <link rel="stylesheet" href="styles/apps.css">
+</head>
+<body class="studio-dark">
+  <div class="ambient-layer" id="ambientLayer"></div>
+
+  <!-- Top Studio Toolbar -->
+  <header class="studio-header">
+    <div class="brand-cluster">
+      <img src="icon.svg" alt="Zeyyphoo" class="brand-icon">
+      <div class="brand-text">
+        <span class="brand-name">zeyyphoo</span>
+        <span class="brand-tag">Virtual Phone &amp; Android VM</span>
+      </div>
+      <div class="engine-pill" id="headerEnginePill" title="Active Android Engine">
+        <span class="status-dot dot-live"></span>
+        <span id="headerEngineLabel">Zeyyphoo OS</span>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <button class="chip-btn" id="btnSetupWizard" title="Android Setup & System Doctor">
+        <span class="ico">⚡</span><span>Android Setup</span>
+      </button>
+      <button class="chip-btn" id="btnKeymapperToggle" title="Toggle Keyboard-to-Touch Gamepad Overlay (Ctrl+K)">
+        <span class="ico">🎮</span><span>Keymap</span>
+      </button>
+      <button class="chip-btn" id="btnRotate" title="Rotate Portrait / Landscape (Ctrl+R)">
+        <span class="ico">⟳</span><span>Rotate</span>
+      </button>
+      <button class="chip-btn" id="btnMinimal" title="Zen Phone-Only Mode (Ctrl+M)">
+        <span class="ico">▢</span><span>Phone Only</span>
+      </button>
+      <button class="icon-btn" id="btnPinTop" title="Always on Top">📌</button>
+      <button class="icon-btn" id="btnFullscreen" title="Fullscreen (F11)">⛶</button>
+    </div>
+  </header>
+
+  <!-- Main 3-Column Studio Stage -->
+  <main class="studio-stage" id="studioStage">
+    <!-- Left Deck: Android Engine & VM Manager -->
+    <aside class="deck deck-left" id="deckLeft">
+      <section class="glass-card">
+        <div class="card-head">
+          <h3>Android Engine</h3>
+          <button class="mini-link" id="btnRefreshStatus">Refresh</button>
+        </div>
+        <div class="engine-grid" id="engineSelector">
+          <button class="eng-btn active" data-engine="virtual">
+            <span class="eng-ico">✨</span>
+            <span class="eng-name">Zeyyphoo</span>
+            <span class="eng-sub">Instant OS</span>
+          </button>
+          <button class="eng-btn" data-engine="waydroid">
+            <span class="eng-ico">🤖</span>
+            <span class="eng-name">Waydroid</span>
+            <span class="eng-sub" id="subWaydroid">Checking</span>
+          </button>
+          <button class="eng-btn" data-engine="qemu">
+            <span class="eng-ico">🖥️</span>
+            <span class="eng-name">QEMU VM</span>
+            <span class="eng-sub" id="subQemu">Checking</span>
+          </button>
+          <button class="eng-btn" data-engine="adb">
+            <span class="eng-ico">📱</span>
+            <span class="eng-name">ADB Phone</span>
+            <span class="eng-sub" id="subAdb">Checking</span>
+          </button>
+        </div>
+
+        <div class="power-row">
+          <button class="btn-primary flex-1" id="btnEngineStart">▶ Boot / Launch</button>
+          <button class="btn-ghost" id="btnEnginePause" title="Pause / Resume VM">⏸</button>
+          <button class="btn-danger-ghost" id="btnEngineStop" title="Stop Engine">■</button>
+        </div>
+      </section>
+
+      <section class="glass-card">
+        <div class="card-head">
+          <h3>VM Hardware</h3>
+          <span class="badge" id="kvmBadge">KVM</span>
+        </div>
+        <div class="spec-meters" id="specMeters">
+          <div class="meter-row"><span>CPU</span><strong id="specCpu">--</strong></div>
+          <div class="meter-row"><span>RAM</span><strong id="specRam">--</strong></div>
+          <div class="meter-row"><span>Disk Free</span><strong id="specDisk">--</strong></div>
+          <div class="meter-row"><span>Kernel Binder</span><strong id="specBinder">--</strong></div>
+        </div>
+        <div class="slider-group">
+          <label>VM Cores <span id="lblVmCores">4</span></label>
+          <input type="range" id="rngVmCores" min="2" max="12" step="1" value="4">
+        </div>
+        <div class="slider-group">
+          <label>VM RAM <span id="lblVmRam">4 GB</span></label>
+          <input type="range" id="rngVmRam" min="2048" max="8192" step="512" value="4096">
+        </div>
+        <div class="vm-mini-actions">
+          <button class="btn-ghost btn-sm flex-1" id="btnPickIso">Pick ISO</button>
+          <button class="btn-ghost btn-sm flex-1" id="btnCreateDisk">New Disk</button>
+        </div>
+        <div class="tiny-path" id="vmImageSummary">No Android ISO/disk loaded yet</div>
+      </section>
+
+      <section class="glass-card">
+        <div class="card-head">
+          <h3>APK Vault Drop</h3>
+          <button class="mini-link" id="btnOpenApkVault">Open</button>
+        </div>
+        <div class="drop-zone" id="apkDropZone">
+          <div class="drop-ico">📦</div>
+          <div class="drop-text">Drop <strong>.apk</strong> here or click to install</div>
+        </div>
+      </section>
+
+      <section class="glass-card logs-card">
+        <div class="card-head">
+          <h3>Engine Console</h3>
+          <button class="mini-link" id="btnClearLogs">Clear</button>
+        </div>
+        <div class="mini-console" id="engineConsole">
+          <div class="log-line log-info">Zeyyphoo Studio ready.</div>
+        </div>
+      </section>
+    </aside>
+
+    <!-- Center Stage: Realistic Interactive Smartphone Chassis -->
+    <section class="phone-stage" id="phoneStage">
+      <div class="phone-wrapper orientation-portrait finish-titanium" id="phoneWrapper">
+        <!-- Hardware Side Buttons -->
+        <button class="hw-btn hw-vol-up" id="hwVolUp" title="Volume Up"></button>
+        <button class="hw-btn hw-vol-down" id="hwVolDown" title="Volume Down"></button>
+        <button class="hw-btn hw-power" id="hwPower" title="Lock / Power"></button>
+
+        <div class="phone-bezel">
+          <div class="phone-screen" id="phoneScreen">
+            <!-- Wallpaper Layer -->
+            <div class="phone-wallpaper wp-aurora-pulse" id="phoneWallpaper"></div>
+
+            <!-- Status Bar -->
+            <div class="status-bar" id="statusBar">
+              <span class="sb-time" id="sbTime">17:40</span>
+              <div class="dynamic-island" id="dynamicIsland" title="Click to toggle live player">
+                <div class="di-camera"></div>
+                <div class="di-content" id="diContent">
+                  <div class="di-bars" id="diBars"><span></span><span></span><span></span></div>
+                  <span class="di-text" id="diText"></span>
+                </div>
+              </div>
+              <div class="sb-icons">
+                <span id="sbEngineDot" class="sb-signal">5G</span>
+                <span id="sbWifi">📶</span>
+                <span id="sbBattery">98%</span>
+              </div>
+            </div>
+
+            <!-- Pull-down Notification Shade & Quick Settings -->
+            <div class="quick-shade hidden" id="quickShade">
+              <div class="shade-handle" id="shadeCloseHandle"></div>
+              <div class="qs-time-row">
+                <div>
+                  <div class="qs-date" id="qsDate">Sat, Dec 19</div>
+                  <div class="qs-sub">Zeyyphoo OS • Linux Host Sync</div>
+                </div>
+                <button class="qs-round-btn" id="qsOpenSettings" title="Settings">⚙️</button>
+              </div>
+              <div class="qs-grid">
+                <button class="qs-tile active" data-qs="wifi"><span>📶</span><span>Wi-Fi</span></button>
+                <button class="qs-tile active" data-qs="bluetooth"><span>ᛒ</span><span>BT</span></button>
+                <button class="qs-tile" data-qs="dnd"><span>🌙</span><span>Focus</span></button>
+                <button class="qs-tile" data-qs="rotate"><span>⟳</span><span>Rotate</span></button>
+                <button class="qs-tile active" data-qs="sound"><span>🔊</span><span>Sound</span></button>
+                <button class="qs-tile" data-qs="dark"><span>◐</span><span>Contrast</span></button>
+              </div>
+              <div class="qs-slider-row">
+                <span>🔊</span>
+                <input type="range" id="qsVolume" min="0" max="100" value="75">
+              </div>
+              <div class="qs-slider-row">
+                <span>☀️</span>
+                <input type="range" id="qsBrightness" min="45" max="115" value="100">
+              </div>
+              <div class="shade-media" id="shadeMedia">
+                <div class="sm-art">🎵</div>
+                <div class="sm-info">
+                  <div class="sm-title" id="smTitle">Nothing playing</div>
+                  <div class="sm-artist" id="smArtist">Tap Music to play songs</div>
+                </div>
+                <button class="sm-btn" id="smPrev">⏮</button>
+                <button class="sm-btn" id="smPlay">▶</button>
+                <button class="sm-btn" id="smNext">⏭</button>
+              </div>
+            </div>
+
+            <!-- Lock Screen -->
+            <div class="lock-screen hidden" id="lockScreen">
+              <div class="lock-top-hint">Zeyyphoo Mobile VM</div>
+              <div class="lock-clock" id="lockClock">17:40</div>
+              <div class="lock-date" id="lockDate">Saturday, December 19</div>
+              <div class="lock-media-card hidden" id="lockMediaCard">
+                <div class="lm-meta">
+                  <strong id="lmTitle">Track</strong>
+                  <span id="lmArtist">Artist</span>
+                </div>
+                <button class="lm-play" id="lmPlay">⏸</button>
+              </div>
+              <div class="lock-unlock-zone" id="btnUnlock">
+                <span class="unlock-chevron">⌃</span>
+                <span>Tap or press Space to unlock</span>
+              </div>
+            </div>
+
+            <!-- Home Screen -->
+            <div class="home-screen" id="homeScreen">
+              <!-- Live Hero Widgets -->
+              <div class="widget-row">
+                <div class="phone-widget widget-clock" id="widgetClock" data-open-app="clock">
+                  <div class="wc-time" id="homeBigTime">17:40</div>
+                  <div class="wc-date" id="homeBigDate">Sat, Dec 19</div>
+                  <div class="wc-badge" id="homeFocusBadge">Focus Ready</div>
+                </div>
+                <div class="phone-widget widget-music" id="widgetMusic" data-open-app="music">
+                  <div class="wm-top">
+                    <span class="wm-disc" id="wmDisc">💿</span>
+                    <button class="wm-play-mini" id="wmPlayMini">▶</button>
+                  </div>
+                  <div class="wm-title" id="wmTitle">Zeyyphoo Music</div>
+                  <div class="wm-artist" id="wmArtist">Drop or add songs</div>
+                </div>
+              </div>
+
+              <!-- App Grid -->
+              <div class="app-grid" id="homeAppGrid"></div>
+
+              <!-- Floating Dock -->
+              <div class="phone-dock" id="phoneDock"></div>
+            </div>
+
+            <!-- Active App Container -->
+            <div class="app-viewport hidden" id="appViewport">
+              <div class="app-topbar" id="appTopbar">
+                <button class="app-back-btn" id="appBackBtn" title="Back">‹</button>
+                <span class="app-title" id="appTitle">App</span>
+                <div class="app-topbar-extra" id="appTopbarExtra"></div>
+              </div>
+              <div class="app-body" id="appBody"></div>
+            </div>
+
+            <!-- App Switcher / Recents -->
+            <div class="recents-overlay hidden" id="recentsOverlay">
+              <div class="recents-header">
+                <span>Recent Apps</span>
+                <button class="mini-link" id="btnClearRecents">Close All</button>
+              </div>
+              <div class="recents-list" id="recentsList"></div>
+            </div>
+
+            <!-- Keymapper Overlay (For Android / Built-in Games) -->
+            <div class="keymap-overlay hidden" id="keymapOverlay"></div>
+
+            <!-- On-Screen Touch Ripple Layer -->
+            <div class="touch-ripple-layer" id="touchRippleLayer"></div>
+
+            <!-- Android Navigation Gesture Pill -->
+            <div class="nav-bar" id="navBar">
+              <button class="nav-btn" id="navBack" title="Back">◁</button>
+              <button class="nav-pill" id="navHome" title="Home"></button>
+              <button class="nav-btn" id="navRecents" title="Recents">▢</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Quick Finish Strip -->
+      <div class="finish-strip">
+        <span>Chassis:</span>
+        <button class="swatch active" data-finish="titanium" title="Titanium Black"></button>
+        <button class="swatch" data-finish="cyber" title="Cyber Silver"></button>
+        <button class="swatch" data-finish="aurora" title="Aurora Blue"></button>
+        <button class="swatch" data-finish="rose" title="Midnight Rose"></button>
+        <span class="sep">|</span>
+        <span class="hint-text">Tip: Drag &amp; drop MP3/FLAC/OGG or .apk right onto the phone</span>
+      </div>
+    </section>
+
+    <!-- Right Deck: Quick Control, Now Playing, Gaming & Study -->
+    <aside class="deck deck-right" id="deckRight">
+      <section class="glass-card">
+        <div class="card-head">
+          <h3>Quick Controls</h3>
+          <span class="badge badge-cyan" id="orientationBadge">Portrait</span>
+        </div>
+        <div class="control-grid">
+          <button class="ctrl-tile" data-ctrl="home"><span>⌂</span><small>Home</small></button>
+          <button class="ctrl-tile" data-ctrl="back"><span>◁</span><small>Back</small></button>
+          <button class="ctrl-tile" data-ctrl="recents"><span>▢</span><small>Recents</small></button>
+          <button class="ctrl-tile" data-ctrl="lock"><span>🔒</span><small>Lock</small></button>
+          <button class="ctrl-tile" data-ctrl="volup"><span>🔊</span><small>Vol +</small></button>
+          <button class="ctrl-tile" data-ctrl="voldown"><span>🔉</span><small>Vol −</small></button>
+          <button class="ctrl-tile" data-ctrl="mute"><span>🔇</span><small>Mute</small></button>
+          <button class="ctrl-tile" data-ctrl="rotate"><span>⟳</span><small>Rotate</small></button>
+          <button class="ctrl-tile" data-ctrl="screenshot"><span>📸</span><small>Snap</small></button>
+          <button class="ctrl-tile" data-ctrl="shade"><span>⌄</span><small>Shade</small></button>
+          <button class="ctrl-tile" data-ctrl="scrcpy"><span>🪞</span><small>Mirror</small></button>
+          <button class="ctrl-tile" data-ctrl="files"><span>📁</span><small>Shared</small></button>
+        </div>
+      </section>
+
+      <!-- Synced Music Deck -->
+      <section class="glass-card music-deck-card">
+        <div class="card-head">
+          <h3>Zeyyphoo Music</h3>
+          <button class="mini-link" id="btnAddMusicFolder">+ Folder</button>
+        </div>
+        <div class="md-now">
+          <div class="md-art" id="mdArt">🎵</div>
+          <div class="md-meta">
+            <div class="md-title" id="mdTitle">No track loaded</div>
+            <div class="md-artist" id="mdArtist">Add songs or play Radio</div>
+          </div>
+        </div>
+        <canvas id="deckVisualizer" class="mini-viz" width="260" height="36"></canvas>
+        <input type="range" class="seek-slider" id="mdSeek" min="0" max="100" value="0">
+        <div class="md-times"><span id="mdCurTime">0:00</span><span id="mdDurTime">0:00</span></div>
+        <div class="md-controls">
+          <button class="icon-btn" id="mdShuffle" title="Shuffle">🔀</button>
+          <button class="icon-btn" id="mdPrev" title="Previous">⏮</button>
+          <button class="btn-play-circle" id="mdPlay" title="Play / Pause">▶</button>
+          <button class="icon-btn" id="mdNext" title="Next">⏭</button>
+          <button class="icon-btn" id="mdRepeat" title="Repeat">🔁</button>
+        </div>
+        <div class="slider-group compact">
+          <label>System Volume <span id="lblSysVol">75%</span></label>
+          <input type="range" id="rngSysVol" min="0" max="100" value="75">
+        </div>
+      </section>
+
+      <!-- Game Keymapper & Quick Launch -->
+      <section class="glass-card">
+        <div class="card-head">
+          <h3>Game Controls</h3>
+          <button class="mini-link" id="btnEditKeymap">Overlay</button>
+        </div>
+        <select class="studio-select" id="keymapSelect"></select>
+        <div class="keymap-pills" id="keymapPreviewPills"></div>
+        <div class="quick-launch-row">
+          <button class="btn-ghost btn-sm flex-1" data-quick-open="games">🎮 Arcade</button>
+          <button class="btn-ghost btn-sm flex-1" data-quick-open="store">🛍 APKs</button>
+          <button class="btn-ghost btn-sm flex-1" data-quick-open="clock">⏱ Focus</button>
+        </div>
+      </section>
+    </aside>
+  </main>
+
+  <!-- Setup & System Doctor Modal -->
+  <div class="modal-backdrop hidden" id="setupModal">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <div>
+          <h2>Android Setup &amp; System Doctor</h2>
+          <p class="modal-sub">Run full Android games &amp; apps natively on your Arch Linux machine</p>
+        </div>
+        <button class="icon-btn" id="btnCloseSetup">✕</button>
+      </div>
+      <div class="modal-body" id="setupModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Hidden global audio element -->
+  <audio id="audioEngine" crossorigin="anonymous" preload="metadata"></audio>
+
+  <!-- Toast Stack -->
+  <div class="toast-stack" id="toastStack"></div>
+
+  <script src="js/api.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/sound.js"></script>
+  <script src="js/music.js"></script>
+  <script src="js/games.js"></script>
+  <script src="js/keymapper-ui.js"></script>
+  <script src="js/apps.js"></script>
+  <script src="js/phone-os.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+{
+  "name": "zeyyphoo",
+  "version": "1.0.0",
+  "description": "Linux virtual mobile phone, Android VM manager (Waydroid / QEMU-KVM / ADB / scrcpy), arcade game hub, and local music studio.",
+  "main": "src/main.js",
+  "bin": {
+    "zeyyphoo": "./start.sh"
+  },
+  "os": [
+    "linux"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "./start.sh",
+    "web": "node src/web-server.js",
+    "test": "node --test test/*.test.js",
+    "doctor": "node src/backend/doctor.js",
+    "install-desktop": "./install.sh",
+    "uninstall-desktop": "./uninstall.sh"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Suiiryansh/zeyyphoo.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Suiiryansh/zeyyphoo/issues"
+  },
+  "homepage": "https://github.com/Suiiryansh/zeyyphoo#readme",
+  "keywords": [
+    "android",
+    "virtual-machine",
+    "emulator",
+    "waydroid",
+    "qemu",
+    "kvm",
+    "adb",
+    "scrcpy",
+    "music-player",
+    "games",
+    "linux",
+    "electron"
+  ],
+  "author": "suiiryansh",
+  "license": "MIT"
+}

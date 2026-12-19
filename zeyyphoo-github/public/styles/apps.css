@@ -1,0 +1,331 @@
+/* Shared Mobile App UI */
+.app-section-title {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  margin: 12px 0 7px;
+}
+
+.app-card {
+  border-radius: 14px;
+  padding: 11px;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  margin-bottom: 9px;
+}
+
+.app-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.app-tabs {
+  display: flex;
+  gap: 5px;
+  margin-bottom: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  padding: 3px;
+  border-radius: 11px;
+}
+
+.app-tab {
+  flex: 1;
+  border: none;
+  background: transparent;
+  padding: 6px 8px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.app-tab.active {
+  background: rgba(34, 211, 238, 0.2);
+  color: #e0f2fe;
+}
+
+.app-input, .app-textarea {
+  width: 100%;
+  border-radius: 10px;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  background: rgba(4, 7, 15, 0.85);
+  color: var(--text);
+  padding: 8px 10px;
+  font-size: 12px;
+  user-select: text;
+}
+
+.app-textarea {
+  min-height: 150px;
+  resize: vertical;
+  line-height: 1.45;
+}
+
+.list-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 9px;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid transparent;
+  margin-bottom: 5px;
+  cursor: pointer;
+  transition: background 0.14s ease, border-color 0.14s ease;
+}
+
+.list-item:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(34, 211, 238, 0.28);
+}
+
+.list-item.active {
+  background: rgba(34, 211, 238, 0.14);
+  border-color: rgba(34, 211, 238, 0.45);
+}
+
+.li-ico { font-size: 17px; flex-shrink: 0; }
+.li-main { flex: 1; min-width: 0; }
+.li-title { font-size: 12px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.li-sub { font-size: 10px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Music App */
+.music-hero {
+  border-radius: 18px;
+  padding: 14px;
+  background: linear-gradient(145deg, rgba(6, 182, 212, 0.22), rgba(99, 102, 241, 0.24), rgba(168, 85, 247, 0.18));
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.music-big-art {
+  width: 96px;
+  height: 96px;
+  margin: 0 auto 10px;
+  border-radius: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 42px;
+  background: linear-gradient(135deg, #0ea5e9, #7c3aed);
+  box-shadow: 0 12px 30px rgba(6, 182, 212, 0.34);
+}
+
+.music-viz-big {
+  width: 100%;
+  height: 46px;
+  border-radius: 10px;
+  background: rgba(3, 6, 14, 0.55);
+  margin: 8px 0;
+  display: block;
+}
+
+.music-hero-title { font-size: 14px; font-weight: 800; }
+.music-hero-artist { font-size: 11px; color: #cbd5e1; margin-top: 2px; }
+
+/* Games App */
+.game-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.game-tile {
+  padding: 12px 10px;
+  border-radius: 14px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.06), rgba(99, 102, 241, 0.12));
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.game-tile:hover {
+  border-color: var(--cyan);
+  transform: translateY(-2px);
+}
+
+.game-tile-ico { font-size: 24px; margin-bottom: 5px; }
+.game-tile-name { font-size: 12.5px; font-weight: 800; }
+.game-tile-sub { font-size: 10px; color: var(--muted); }
+
+.game-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.game-hud {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.game-canvas {
+  border-radius: 12px;
+  border: 1px solid rgba(34, 211, 238, 0.35);
+  background: #060b16;
+  max-width: 100%;
+  touch-action: none;
+}
+
+.dpad-row {
+  display: flex;
+  gap: 6px;
+}
+
+/* 2048 Grid */
+.g2048-board {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  padding: 7px;
+  border-radius: 12px;
+  background: #0f172a;
+  width: 100%;
+  max-width: 268px;
+}
+
+.g2048-cell {
+  aspect-ratio: 1;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+  font-weight: 800;
+  background: rgba(255, 255, 255, 0.06);
+  color: #f8fafc;
+}
+
+/* Gallery */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+}
+
+.gallery-thumb {
+  aspect-ratio: 1;
+  border-radius: 9px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  cursor: pointer;
+  background: #0f172a;
+}
+
+.gallery-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Calculator */
+.calc-display {
+  padding: 16px 12px;
+  border-radius: 14px;
+  background: rgba(3, 6, 14, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  text-align: right;
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 10px;
+  overflow-x: auto;
+}
+
+.calc-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 7px;
+}
+
+.calc-btn {
+  padding: 14px 4px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.06);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.calc-btn.op { background: rgba(99, 102, 241, 0.25); color: #c7d2fe; }
+.calc-btn.eq { background: linear-gradient(135deg, #06b6d4, #6366f1); color: #fff; }
+
+/* Terminal / ADB Shell */
+.shell-out {
+  height: 280px;
+  overflow-y: auto;
+  background: #03060c;
+  border: 1px solid rgba(34, 211, 238, 0.25);
+  border-radius: 12px;
+  padding: 10px;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 11px;
+  line-height: 1.45;
+  color: #a5f3fc;
+  white-space: pre-wrap;
+  word-break: break-word;
+  margin-bottom: 8px;
+  user-select: text;
+}
+
+/* Wallpaper Picker */
+.wp-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+}
+
+.wp-choice {
+  height: 44px;
+  border-radius: 10px;
+  border: 2px solid transparent;
+  cursor: pointer;
+}
+
+.wp-choice.active {
+  border-color: var(--cyan);
+}
+
+/* Timer display */
+.timer-face {
+  font-size: 46px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  text-align: center;
+  margin: 10px 0;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Web Apps Grid */
+.webapp-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.webapp-card {
+  padding: 12px;
+  border-radius: 13px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+  cursor: pointer;
+  text-align: left;
+}
+
+.webapp-card:hover {
+  border-color: var(--cyan);
+  background: rgba(34, 211, 238, 0.08);
+}

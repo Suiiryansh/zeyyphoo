@@ -1,2 +1,2 @@
 # zeyyphoo
-A mobile phone design for oyu to control a web-phone from your pc !!
+A web mobile phone as a controller for your design
